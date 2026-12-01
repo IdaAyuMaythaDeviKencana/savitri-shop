@@ -1,0 +1,244 @@
+:root {
+    --bg: #FEF6F4;
+    --bg-soft: #FDE8E2;
+    --brand: #6B1A2B;
+    --btn: #722B3B;
+    --btn-hover: #5E2230;
+    --ink: #2B1A17;
+    --muted: #7A6A66;
+    --line: #E8DDD2;
+    --sand: #F1E9DF;
+    --sand-deep: #EDE1D6;
+    --gold: #7A5230;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+}
+
+body.site {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+body.site a {
+    color: inherit;
+    text-decoration: none;
+}
+
+body.site img {
+    max-width: 100%;
+    display: block;
+}
+
+.container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Header */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #FFF8F6;
+    box-shadow: 0 1px 0 rgba(114, 43, 59, .06), 0 4px 16px rgba(114, 43, 59, .04);
+}
+
+.site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: 64px;
+}
+
+.site-brand {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--brand) !important;
+}
+
+.site-nav {
+    display: flex;
+    gap: 36px;
+}
+
+.site-nav a {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #4A2A2F;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+}
+
+.site-nav a:hover,
+.site-nav a.is-active {
+    color: var(--brand);
+    border-bottom-color: var(--brand);
+}
+
+.site-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.site-user {
+    font-size: 12.5px;
+    color: var(--muted);
+}
+
+.site-user strong {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+/* Tombol */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 20px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease;
+}
+
+.btn--primary {
+    background: var(--btn);
+    color: #fff !important;
+}
+
+.btn--primary:hover {
+    background: var(--btn-hover);
+}
+
+.btn--ghost {
+    background: transparent;
+    color: var(--brand) !important;
+    border-color: var(--line);
+}
+
+.btn--ghost:hover {
+    background: #fff;
+}
+
+.btn--sm {
+    height: 34px;
+    padding: 0 14px;
+    font-size: 12px;
+}
+
+/* Pesan status */
+.site-alert {
+    margin: 16px auto 0;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: #EAF6EE;
+    color: #1E5B34;
+    font-size: 13px;
+}
+
+/* Footer */
+.site-footer {
+    margin-top: 72px;
+    background: var(--bg-soft);
+}
+
+.site-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 36px 24px;
+}
+
+.site-footer h2 {
+    margin: 0 0 8px;
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--brand);
+}
+
+.site-footer p,
+.site-footer li {
+    margin: 0 0 4px;
+    color: #4A3A36;
+    font-size: 13px;
+}
+
+.site-footer ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-footer a:hover {
+    color: var(--brand);
+    text-decoration: underline;
+}
+
+.site-copy {
+    padding: 16px 24px;
+    border-top: 1px solid rgba(114, 43, 59, .10);
+    text-align: center;
+    font-size: 12.5px;
+    color: #4A3A36;
+}
+
+@media (max-width: 860px) {
+    .site-nav {
+        display: none;
+    }
+
+    .site-header__inner {
+        height: 56px;
+    }
+
+    .site-brand {
+        font-size: 18px;
+    }
+}
+
+.site-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.site-brand__logo {
+    height: 36px;
+    width: auto;
+}
+
+@media (max-width: 860px) {
+    .site-brand__logo {
+        height: 30px;
+    }
+}

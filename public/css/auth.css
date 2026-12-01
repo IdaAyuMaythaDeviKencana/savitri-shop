@@ -1,0 +1,478 @@
+:root {
+    --bg: #FEF6F4;
+    --bg-soft: #FDE8E2;
+    --brand: #6B1A2B;
+    --btn: #722B3B;
+    --btn-hover: #5E2230;
+    --ink: #2B1A17;
+    --muted: #7A6A66;
+    --line: #E8DDD2;
+    --danger: #B3261E;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+}
+
+body.auth {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+}
+
+/* Header */
+.auth-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 64px;
+    background: #FFF8F6;
+    box-shadow: 0 1px 0 rgba(114, 43, 59, .06), 0 4px 16px rgba(114, 43, 59, .04);
+}
+
+.auth-brand {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--brand);
+    text-decoration: none;
+}
+
+.auth-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #4A2A2F;
+    text-decoration: none;
+}
+
+.auth-back:hover {
+    color: var(--brand);
+}
+
+/* Pesan status */
+.auth-alert {
+    width: calc(100% - 48px);
+    max-width: 960px;
+    margin: 24px auto 0;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: #EAF6EE;
+    color: #1E5B34;
+    font-size: 14px;
+}
+
+/* Konten utama */
+.auth-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    padding: 48px 24px;
+}
+
+/* Area visual (placeholder gambar) */
+.auth-visual {
+    flex: 0 0 auto;
+    width: 440px;
+    aspect-ratio: 1 / 1;
+    border-radius: 14px;
+    background: #FDE7E1;
+    box-shadow: 0 2px 8px rgba(114, 43, 59, .06);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.auth-visual__icon {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 16px;
+    border-radius: 50%;
+    background: #FBDDD4;
+    color: #7A5230;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.auth-visual__label {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.auth-visual__size {
+    margin: 4px 0 0;
+    font-size: 12px;
+    letter-spacing: .04em;
+    color: var(--muted);
+}
+
+/* Kartu form */
+.auth-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 40px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(114, 43, 59, .10);
+}
+
+.auth-card h1 {
+    margin: 0 0 8px;
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--ink);
+}
+
+.auth-card__sub {
+    margin: 0 0 24px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* Field */
+.auth-field {
+    margin-bottom: 18px;
+}
+
+.auth-field label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.auth-field__control {
+    position: relative;
+}
+
+.auth-field input[type="text"],
+.auth-field input[type="email"],
+.auth-field input[type="password"] {
+    width: 100%;
+    height: 48px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--ink);
+}
+
+.auth-field input::placeholder {
+    color: #A79A96;
+}
+
+.auth-field input:focus {
+    outline: 2px solid rgba(114, 43, 59, .25);
+    outline-offset: 1px;
+    border-color: var(--btn);
+}
+
+.auth-field input.is-invalid {
+    border-color: var(--danger);
+}
+
+.auth-field input[type="password"] {
+    padding-right: 48px;
+}
+
+.auth-toggle {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    padding: 4px;
+    border: 0;
+    background: none;
+    font-size: 18px;
+    line-height: 1;
+    color: #6B5B57;
+    cursor: pointer;
+}
+
+.auth-error {
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: var(--danger);
+}
+
+/* Baris "Ingat saya" (login) */
+.auth-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 4px 0 22px;
+    font-size: 14px;
+}
+
+.auth-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #4A3A36;
+    cursor: pointer;
+}
+
+.auth-check input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--btn);
+}
+
+/* Tombol */
+.auth-btn {
+    width: 100%;
+    height: 48px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--btn);
+    color: #fff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: .06em;
+    cursor: pointer;
+    transition: background .15s ease;
+}
+
+.auth-btn:hover {
+    background: var(--btn-hover);
+}
+
+/* Tautan pindah halaman */
+.auth-switch {
+    margin: 24px 0 0;
+    padding-top: 22px;
+    border-top: 1px solid #F1E7E2;
+    text-align: center;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.auth-link {
+    color: var(--brand);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-link:hover {
+    text-decoration: underline;
+}
+
+/* Footer */
+.auth-footer {
+    padding: 36px 24px;
+    background: var(--bg-soft);
+    text-align: center;
+    font-size: 14px;
+    color: #4A3A36;
+}
+
+/* Responsif */
+@media (max-width: 991px) {
+    .auth-visual {
+        display: none;
+    }
+
+    .auth-header {
+        padding: 18px 24px;
+    }
+
+    .auth-brand {
+        font-size: 20px;
+        letter-spacing: .18em;
+    }
+
+    .auth-main {
+        padding: 32px 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 28px 22px;
+    }
+
+    .auth-back {
+        font-size: 13px;
+    }
+}
+
+/* ===== Penyesuaian skala (lebih ringkas) ===== */
+body.auth {
+    font-size: 14px;
+}
+
+.auth-header {
+    padding: 16px 48px;
+}
+
+.auth-brand {
+    font-size: 22px;
+}
+
+.auth-back {
+    font-size: 13px;
+}
+
+.auth-main {
+    gap: 32px;
+    padding: 32px 24px;
+}
+
+.auth-visual {
+    width: 360px;
+    border-radius: 12px;
+}
+
+.auth-visual__icon {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 12px;
+    font-size: 20px;
+}
+
+.auth-visual__label {
+    font-size: 11px;
+}
+
+.auth-visual__size {
+    font-size: 11px;
+}
+
+.auth-card {
+    max-width: 400px;
+    padding: 32px;
+    border-radius: 14px;
+}
+
+.auth-card h1 {
+    font-size: 24px;
+}
+
+.auth-card__sub {
+    margin-bottom: 18px;
+    font-size: 13px;
+}
+
+.auth-field {
+    margin-bottom: 14px;
+}
+
+.auth-field label {
+    margin-bottom: 6px;
+    font-size: 10.5px;
+}
+
+.auth-field input[type="text"],
+.auth-field input[type="email"],
+.auth-field input[type="password"] {
+    height: 42px;
+    padding: 0 14px;
+    font-size: 14px;
+    border-radius: 8px;
+}
+
+.auth-field input[type="password"] {
+    padding-right: 44px;
+}
+
+.auth-toggle {
+    font-size: 16px;
+}
+
+.auth-error {
+    font-size: 12px;
+}
+
+.auth-row {
+    margin: 2px 0 18px;
+    font-size: 13px;
+}
+
+.auth-btn {
+    height: 42px;
+    font-size: 14px;
+}
+
+.auth-switch {
+    margin-top: 18px;
+    padding-top: 16px;
+    font-size: 13px;
+}
+
+.auth-footer {
+    padding: 24px;
+    font-size: 13px;
+}
+
+.auth-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.auth-brand__logo {
+    height: 34px;
+    width: auto;
+}
+
+@media (max-width: 991px) {
+    .auth-brand__logo {
+        height: 28px;
+    }
+}
+
+.auth-visual {
+    overflow: hidden;
+}
+
+.auth-visual__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Foto ukuran tetap, rasio potret */
+.auth-main {
+    align-items: center;
+}
+
+.auth-visual {
+    width: 340px;
+    aspect-ratio: 4 / 5;
+    min-height: 0;
+    align-self: center;
+}
