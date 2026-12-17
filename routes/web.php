@@ -9,6 +9,8 @@ use App\Http\Controllers\Admin\ProdukController;
 use App\Http\Controllers\Admin\PesananController;
 use App\Http\Controllers\Admin\PembayaranController;
 use App\Http\Controllers\Admin\PengirimanController;
+use App\Http\Controllers\Admin\LaporanController;
+use App\Http\Controllers\Admin\ProfilController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -47,6 +49,11 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/pengiriman', [PengirimanController::class, 'index'])->name('admin.pengiriman.index');
     Route::get('/admin/pengiriman/{pesanan}', [PengirimanController::class, 'show'])->name('admin.pengiriman.show');
     Route::post('/admin/pengiriman/{pesanan}', [PengirimanController::class, 'update'])->name('admin.pengiriman.update');
+    Route::get('/admin/laporan', [LaporanController::class, 'index'])->name('admin.laporan.index');
+    Route::get('/admin/laporan/unduh', [LaporanController::class, 'unduh'])->middleware('throttle:20,1')->name('admin.laporan.unduh');
+    Route::get('/admin/profil', [ProfilController::class, 'index'])->name('admin.profil.index');
+    Route::post('/admin/profil', [ProfilController::class, 'update'])->name('admin.profil.update');
+    Route::post('/admin/profil/password', [ProfilController::class, 'password'])->middleware('throttle:5,1')->name('admin.profil.password');
 });
 
 // Halaman Pelanggan

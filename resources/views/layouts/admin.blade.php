@@ -45,8 +45,12 @@
             <a href="{{ route('admin.pengiriman.index') }}" class="{{ request()->routeIs('admin.pengiriman.*') ? 'is-active' : '' }}">
                 <i class="bi bi-truck"></i> Pengiriman
             </a>
-            <div class="is-soon"><i class="bi bi-bar-chart"></i> Laporan <em>segera</em></div>
-            <div class="is-soon"><i class="bi bi-person-gear"></i> Profil Admin <em>segera</em></div>
+            <a href="{{ route('admin.laporan.index') }}" class="{{ request()->routeIs('admin.laporan.*') ? 'is-active' : '' }}">
+                <i class="bi bi-bar-chart"></i> Laporan
+            </a>
+            <a href="{{ route('admin.profil.index') }}" class="{{ request()->routeIs('admin.profil.*') ? 'is-active' : '' }}">
+                <i class="bi bi-person-gear"></i> Profil Admin
+            </a>
         </nav>
 
         <div class="adm-side__foot">
