@@ -119,8 +119,8 @@
         </div>
 
         <div class="hero__visual">
-            @if (is_file(public_path('images/landing/hero.jpg')))
-                <img src="{{ asset('images/landing/hero.jpg') }}" alt="Koleksi kebaya Savitri Shop">
+            @if (is_file(public_path('images/produk/XXLPD75/XXLPD75_1.jpg')))
+                <img src="{{ asset('images/produk/XXLPD75/XXLPD75_1.jpg') }}" alt="Koleksi kebaya Savitri Shop">
             @else
                 <div class="ph"><i class="bi bi-image"></i>Gambar utama (4:5)</div>
             @endif
@@ -139,8 +139,8 @@
         </div>
         <div class="cats">
             <a href="{{ url('/kebaya') }}" class="cat">
-                @if (is_file(public_path('images/landing/kategori-kebaya.jpg')))
-                    <img src="{{ asset('images/landing/kategori-kebaya.jpg') }}" alt="Kategori kebaya">
+                @if (is_file(public_path('images/produk/kebaya_landing_page.jpeg')))
+                    <img src="{{ asset('images/produk/kebaya_landing_page.jpeg') }}" alt="Kategori kebaya">
                 @else
                     <div class="ph"><i class="bi bi-image"></i>Kategori kebaya (16:9)</div>
                 @endif
