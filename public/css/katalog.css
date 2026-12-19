@@ -481,3 +481,93 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* Foto seragam di kartu */
+.kt-media {
+    aspect-ratio: 4 / 5;
+    height: auto;
+    overflow: hidden;
+    flex: 0 0 auto;
+}
+
+.kt-media img,
+.kt-media .kt-ph {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+}
+
+.kt-grid {
+    align-items: stretch;
+}
+
+.kt-card {
+    height: 100%;
+}
+
+/* Detail: foto mengikuti bentuk aslinya */
+.dt-media {
+    aspect-ratio: auto;
+    background: transparent;
+    box-shadow: none;
+}
+
+.dt-media img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(114, 43, 59, .07);
+}
+
+.dt-media .kt-ph {
+    aspect-ratio: 4 / 5;
+    border-radius: 14px;
+}
+
+.kt-filter {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr auto auto auto;
+    gap: 10px;
+    align-items: center;
+}
+
+.kt-filter .kt-input,
+.kt-filter .kt-select {
+    width: 100%;
+}
+
+@media (max-width: 1000px) {
+    .kt-filter {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .kt-filter .kt-input {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 480px) {
+    .kt-filter {
+        grid-template-columns: 1fr;
+    }
+}
+
+.kt-filter--kain {
+    grid-template-columns: 2fr 1fr 1fr auto auto auto;
+}
+
+@media (max-width: 1000px) {
+    .kt-filter--kain {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .kt-filter--kain {
+        grid-template-columns: 1fr;
+    }
+}

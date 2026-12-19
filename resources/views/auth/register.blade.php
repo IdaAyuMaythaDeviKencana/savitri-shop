@@ -4,8 +4,8 @@
 
 @section('content')
     <div class="auth-visual">
-        @if (is_file(public_path('images/produk/PD-XL-50RB/PD50_Hijau.jpg')))
-            <img src="{{ asset('images/produk/PD-XL-50RB/PD50_Hijau.jpg') }}"
+        @if (is_file(public_path('images/produk/XXLPJ100/XXLPJ100_1.jpeg')))
+            <img src="{{ asset('images/produk/XXLPJ100/XXLPJ100_1.jpeg') }}"
                  alt="Koleksi kebaya Savitri Shop" class="auth-visual__img">
         @else
             <div class="auth-visual__icon"><i class="bi bi-image"></i></div>

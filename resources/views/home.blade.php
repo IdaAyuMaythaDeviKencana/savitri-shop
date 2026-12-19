@@ -85,6 +85,16 @@
         .hero h1 { font-size: 32px; }
         .hero__stats { gap: 20px; }
     }
+    Foto seragam
+    .grid4 { align-items: stretch; }
+    .card { height: 100%; }
+    .card__media img, .card__media .ph {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        object-fit: cover; object-position: top center;
+    }
+    .hero__visual img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .cat img, .cat .ph { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; 
+    }
 </style>
 @endpush
 

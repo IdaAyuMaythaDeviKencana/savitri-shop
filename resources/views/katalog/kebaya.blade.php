@@ -22,12 +22,12 @@
 
 <div class="kt-bar">
     <div class="container">
-        <form method="GET" action="{{ route('katalog.kebaya') }}" class="kt-form">
-            <div class="kt-chips">
-                <a href="{{ route('katalog.kebaya') }}" class="kt-chip is-active">Kebaya</a>
-                <a href="{{ route('katalog.kain') }}" class="kt-chip">Kain Kebaya</a>
-            </div>
-            <input type="text" name="q" value="{{ $q }}" class="kt-input grow" style="max-width:260px" placeholder="Cari nama atau kode kebaya" maxlength="100">
+        <div class="kt-chips" style="margin-bottom:12px">
+            <a href="{{ route('katalog.kebaya') }}" class="kt-chip is-active">Kebaya</a>
+            <a href="{{ route('katalog.kain') }}" class="kt-chip">Kain Kebaya</a>
+        </div>
+        <form method="GET" action="{{ route('katalog.kebaya') }}" class="kt-filter">
+            <input type="text" name="q" value="{{ $q }}" class="kt-input" placeholder="Cari nama atau kode kebaya" maxlength="100">
             <select name="kategori" class="kt-select" aria-label="Kategori">
                 <option value="">Semua kategori</option>
                 @foreach ($kategori as $k)
@@ -45,7 +45,7 @@
                     <option value="{{ $kode }}" @selected($urut === $kode)>{{ $teks }}</option>
                 @endforeach
             </select>
-            <label class="kt-check"><input type="checkbox" name="tersedia" value="1" @checked($tersedia)> Hanya yang tersedia</label>
+            <label class="kt-check"><input type="checkbox" name="tersedia" value="1" @checked($tersedia)> Tersedia saja</label>
             <button type="submit" class="btn btn--primary btn--sm">Terapkan</button>
             <a href="{{ route('katalog.kebaya') }}" class="btn btn--ghost btn--sm">Reset</a>
         </form>

@@ -72,6 +72,22 @@
                     <li><a href="{{ url('/custom') }}">Pesan Custom</a></li>
                 </ul>
             </div>
+                        <div>
+                <h2>Hubungi Kami</h2>
+                @php
+                    $wa = config('services.toko.whatsapp');
+                    $ig = config('services.toko.instagram');
+                @endphp
+                <div class="site-cta">
+                    @if ($wa)
+                        <a href="https://wa.me/{{ preg_replace('/\D/', '', $wa) }}?text={{ rawurlencode('Halo Savitri Shop, saya ingin bertanya tentang kebaya.') }}"
+                           target="_blank" rel="noopener" class="btn btn--primary btn--sm"><i class="bi bi-whatsapp"></i> Chat WhatsApp</a>
+                    @endif
+                    @if ($ig && str_starts_with($ig, 'https://'))
+                        <a href="{{ $ig }}" target="_blank" rel="noopener" class="btn btn--ghost btn--sm"><i class="bi bi-instagram"></i> Instagram</a>
+                    @endif
+                </div>
+            </div>
         </div>
         <div class="site-copy">&copy; {{ date('Y') }} Savitri Shop. Seluruh hak cipta dilindungi.</div>
     </footer>
