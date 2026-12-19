@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\PembayaranController;
 use App\Http\Controllers\Admin\PengirimanController;
 use App\Http\Controllers\Admin\LaporanController;
 use App\Http\Controllers\Admin\ProfilController;
+use App\Http\Controllers\KatalogController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -56,9 +57,16 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::post('/admin/profil/password', [ProfilController::class, 'password'])->middleware('throttle:5,1')->name('admin.profil.password');
 });
 
+
 // Halaman Pelanggan
 Route::middleware(['auth', 'role:pelanggan'])->group(function () {
     Route::get('/pelanggan/dashboard', function () {
         return view('dashboard-sementara', ['judul' => 'Dashboard Pelanggan (sementara)']);
     })->name('pelanggan.dashboard');
 });
+
+//Halaman Katalog
+Route::get('/kebaya', [KatalogController::class, 'kebaya'])->name('katalog.kebaya');
+Route::get('/kebaya/{slug}', [KatalogController::class, 'show'])
+    ->where('slug', '[A-Za-z0-9\-]+')->name('katalog.detail');
+Route::get('/kain-kebaya', [KatalogController::class, 'kain'])->name('katalog.kain');
