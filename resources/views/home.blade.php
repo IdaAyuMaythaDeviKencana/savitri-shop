@@ -153,8 +153,8 @@
                 </div>
             </a>
             <a href="{{ url('/kain-kebaya') }}" class="cat">
-                @if (is_file(public_path('images/landing/kategori-kain.jpg')))
-                    <img src="{{ asset('images/landing/kategori-kain.jpg') }}" alt="Kategori kain kebaya">
+                @if (is_file(public_path('images/kain/kain_landing_page.jpeg')))
+                    <img src="{{ asset('images/kain/kain_landing_page.jpeg') }}" alt="Kategori kain kebaya">
                 @else
                     <div class="ph"><i class="bi bi-image"></i>Kategori kain (16:9)</div>
                 @endif
