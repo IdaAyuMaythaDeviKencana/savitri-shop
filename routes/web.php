@@ -12,6 +12,8 @@ use App\Http\Controllers\Admin\PengirimanController;
 use App\Http\Controllers\Admin\LaporanController;
 use App\Http\Controllers\Admin\ProfilController;
 use App\Http\Controllers\KatalogController;
+use App\Http\Controllers\KeranjangController;
+use App\Http\Controllers\CheckoutController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -60,9 +62,12 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
 // Halaman Pelanggan
 Route::middleware(['auth', 'role:pelanggan'])->group(function () {
-    Route::get('/pelanggan/dashboard', function () {
-        return view('dashboard-sementara', ['judul' => 'Dashboard Pelanggan (sementara)']);
-    })->name('pelanggan.dashboard');
+    Route::get('/keranjang', [KeranjangController::class, 'index'])->name('keranjang.index');
+    Route::post('/keranjang/tambah/{produk}', [KeranjangController::class, 'tambah'])->name('keranjang.tambah');
+    Route::post('/keranjang/hapus/{produk}', [KeranjangController::class, 'hapus'])->name('keranjang.hapus');
+    Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
+    Route::post('/checkout', [CheckoutController::class, 'simpan'])->middleware('throttle:10,1')->name('checkout.simpan');
+    Route::get('/checkout/selesai/{pesanan}', [CheckoutController::class, 'selesai'])->name('checkout.selesai');
 });
 
 //Halaman Katalog

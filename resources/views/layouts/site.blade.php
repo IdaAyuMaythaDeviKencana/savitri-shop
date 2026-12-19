@@ -33,6 +33,10 @@
 
             <div class="site-actions">
                 @auth
+                    @if (! auth()->user()->isAdmin())
+                        <a href="{{ route('keranjang.index') }}" class="btn btn--ghost btn--sm"><i class="bi bi-bag"></i> {{ count(session('keranjang', [])) }}</a>
+                    @endif
+                    
                     <span class="site-user">Halo, <strong>{{ auth()->user()->nama }}</strong></span>
                     @if (auth()->user()->isAdmin())
                         <a href="{{ route('admin.dashboard') }}" class="btn btn--ghost btn--sm">Dashboard</a>
@@ -45,6 +49,7 @@
                     <a href="{{ route('login') }}" class="btn btn--ghost btn--sm">Masuk</a>
                     <a href="{{ route('register') }}" class="btn btn--primary btn--sm">Daftar</a>
                 @endauth
+                
             </div>
         </div>
     </header>
