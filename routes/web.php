@@ -15,6 +15,8 @@ use App\Http\Controllers\KatalogController;
 use App\Http\Controllers\KeranjangController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\OngkirController;
+use App\Http\Controllers\PesananPelangganController;
+use App\Http\Controllers\ProfilPelangganController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -46,6 +48,8 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/produk/tambah', [ProdukController::class, 'create'])->name('admin.produk.create');
     Route::post('/admin/produk', [ProdukController::class, 'store'])->name('admin.produk.store');
     Route::get('/admin/pesanan', [PesananController::class, 'index'])->name('admin.pesanan.index');
+    Route::get('/admin/pesanan/manual', [PesananController::class, 'manual'])->name('admin.pesanan.manual');
+    Route::post('/admin/pesanan/manual', [PesananController::class, 'simpanManual'])->name('admin.pesanan.manual.simpan');
     Route::get('/admin/pesanan/{pesanan}', [PesananController::class, 'show'])->name('admin.pesanan.show');
     Route::post('/admin/pesanan/{pesanan}/setujui', [PesananController::class, 'setujui'])->name('admin.pesanan.setujui');
     Route::post('/admin/pesanan/{pesanan}/tolak', [PesananController::class, 'tolak'])->name('admin.pesanan.tolak');
@@ -53,6 +57,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/pengiriman', [PengirimanController::class, 'index'])->name('admin.pengiriman.index');
     Route::get('/admin/pengiriman/{pesanan}', [PengirimanController::class, 'show'])->name('admin.pengiriman.show');
     Route::post('/admin/pengiriman/{pesanan}', [PengirimanController::class, 'update'])->name('admin.pengiriman.update');
+    Route::post('/admin/pesanan/{pesanan}/lunas', [PesananController::class, 'lunas'])->name('admin.pesanan.lunas');
     Route::get('/admin/laporan', [LaporanController::class, 'index'])->name('admin.laporan.index');
     Route::get('/admin/laporan/unduh', [LaporanController::class, 'unduh'])->middleware('throttle:20,1')->name('admin.laporan.unduh');
     Route::get('/admin/profil', [ProfilController::class, 'index'])->name('admin.profil.index');
@@ -71,6 +76,13 @@ Route::middleware(['auth', 'role:pelanggan'])->group(function () {
     Route::get('/checkout/selesai/{pesanan}', [CheckoutController::class, 'selesai'])->name('checkout.selesai');
     Route::get('/ongkir/lokasi', [OngkirController::class, 'lokasi'])->middleware('throttle:30,1')->name('ongkir.lokasi');
     Route::post('/ongkir/hitung', [OngkirController::class, 'hitung'])->middleware('throttle:20,1')->name('ongkir.hitung');
+    Route::post('/keranjang/pilih', [KeranjangController::class, 'pilih'])->name('keranjang.pilih');
+        Route::get('/pesanan', [PesananPelangganController::class, 'index'])->name('pesanan.index');
+    Route::get('/pesanan/{kode}', [PesananPelangganController::class, 'show'])
+        ->where('kode', 'ORD-[0-9]{4}-[0-9]{3,}')->name('pesanan.show');
+    Route::get('/profil', [ProfilPelangganController::class, 'index'])->name('profil.index');
+    Route::post('/profil', [ProfilPelangganController::class, 'update'])->name('profil.update');
+    Route::post('/profil/password', [ProfilPelangganController::class, 'password'])->middleware('throttle:5,1')->name('profil.password');
 });
 
 //Halaman Katalog

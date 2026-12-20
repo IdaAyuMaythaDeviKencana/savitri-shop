@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Models\Produk;
+use App\Services\PesananService;
 use App\Http\Controllers\Controller;
 use App\Models\Pesanan;
 use Illuminate\Http\RedirectResponse;
@@ -68,6 +70,60 @@ class PesananController extends Controller
             'pesanan'     => $pesanan,
             'labelStatus' => self::STATUS,
         ]);
+    }
+
+        public function manual(): View
+    {
+        $produk = Produk::where('is_aktif', true)
+            ->where('stok', '>', 0)
+            ->orderBy('nama_produk')
+            ->get(['id_produk', 'kode_produk', 'nama_produk', 'ukuran', 'harga', 'stok']);
+
+        return view('admin.pesanan.manual', compact('produk'));
+    }
+
+    public function simpanManual(Request $request, PesananService $layanan): RedirectResponse
+    {
+        $data = $request->validate([
+            'nama'              => ['required', 'string', 'max:100'],
+            'no_telepon'        => ['required', 'string', 'max:20', 'regex:/^[0-9+]{8,20}$/'],
+            'alamat'            => ['required', 'string', 'max:500'],
+            'items'             => ['required', 'array', 'max:5'],
+            'items.*.id_produk' => ['nullable', 'integer', 'exists:produk,id_produk'],
+            'items.*.jumlah'    => ['nullable', 'integer', 'min:1', 'max:99', 'required_with:items.*.id_produk'],
+            'status_bayar'      => ['required', 'in:lunas,belum'],
+            'metode'            => ['nullable', 'in:Transfer Bank,E-Wallet,Tunai', 'required_if:status_bayar,lunas'],
+        ], [
+            'metode.required_if' => 'Pilih metode pembayaran untuk pesanan yang sudah lunas.',
+        ]);
+
+        $baris = collect($data['items'])
+            ->filter(fn ($b) => ! empty($b['id_produk']))
+            ->values()
+            ->all();
+
+        if (count($baris) === 0) {
+            return back()->withInput()->withErrors(['items' => 'Pilih minimal satu produk.']);
+        }
+
+        try {
+            $pesanan = $layanan->buatManualReadyStock(
+                ['nama' => $data['nama'], 'no_telepon' => $data['no_telepon'], 'alamat' => $data['alamat']],
+                $baris,
+                $data['status_bayar'],
+                $data['metode'] ?? null,
+                $request->user()->id_user
+            );
+        } catch (\DomainException $e) {
+            return back()->withInput()->withErrors(['items' => $e->getMessage()]);
+        }
+
+        $pesan = 'Pesanan ' . $pesanan->kode_pesanan . ' berhasil dibuat.';
+        if ($pesanan->user->nama !== $data['nama']) {
+            $pesan .= ' Nomor telepon ini sudah terdaftar atas nama "' . $pesanan->user->nama . '", akun itu yang dipakai.';
+        }
+
+        return redirect()->route('admin.pesanan.show', $pesanan)->with('status', $pesan);
     }
 
     public function setujui(Request $request, Pesanan $pesanan): RedirectResponse
@@ -140,5 +196,17 @@ class PesananController extends Controller
         }
 
         return redirect()->route('admin.pesanan.show', $pesanan)->with('status', 'Pesanan ' . $pesanan->kode_pesanan . ' ditolak.');
+    }
+        public function lunas(Request $request, Pesanan $pesanan, PesananService $layanan): RedirectResponse
+    {
+        $data = $request->validate(['metode' => ['required', 'in:Transfer Bank,E-Wallet,Tunai']]);
+
+        try {
+            $hasil = $layanan->konfirmasiLunas($pesanan, $data['metode'], $request->user()->id_user);
+        } catch (\DomainException $e) {
+            return back()->with('status', $e->getMessage());
+        }
+
+        return back()->with('status', $hasil === 'sudah' ? 'Pesanan ini sudah lunas.' : 'Pembayaran dikonfirmasi. Stok diperbarui.');
     }
 }

@@ -183,6 +183,31 @@
             @if ($pesanan->catatan_verifikasi)
                 <div class="kv"><span>Catatan</span><b>{{ $pesanan->catatan_verifikasi }}</b></div>
             @endif
+            @if ($pesanan->status_verifikasi === 'terverifikasi' && $pesanan->status_pembayaran === 'belum_dibayar' && ! in_array($pesanan->status_pesanan, ['ditolak', 'dibatalkan']))
+                <form method="POST"
+                      action="{{ route('admin.pesanan.lunas', $pesanan) }}"
+                      data-once
+                      style="margin-top:14px;display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap">
+                    @csrf
+
+                    <div class="field" style="min-width:210px">
+                        <label for="metode">Metode pembayaran diterima</label>
+                        <select id="metode" name="metode" class="select" required>
+                            @foreach (['Transfer Bank', 'E-Wallet', 'Tunai'] as $m)
+                                <option value="{{ $m }}">{{ $m }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn--primary">
+                        Tandai Lunas
+                    </button>
+                </form>
+
+                <p class="muted" style="font-size:12px;margin:8px 0 0">
+                    Stok produk dikurangi saat ditandai lunas.
+                </p>
+            @endif
         @endif
     </div>
 </section>

@@ -48,4 +48,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Pesanan::class, 'id_admin', 'id_user');
     }
+
+    public function keranjang(): HasMany
+    {
+        return $this->hasMany(Keranjang::class, 'id_user', 'id_user');
+    }
 }

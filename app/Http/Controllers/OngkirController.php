@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Services\RajaOngkirService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use App\Models\Keranjang;
 
 class OngkirController extends Controller
 {
@@ -15,7 +16,21 @@ class OngkirController extends Controller
         ]);
 
         try {
-            return response()->json(['data' => $ro->cariLokasi($data['q'])]);
+            $hasil = $ro->cariLokasi($data['q']);
+
+            $peta = $request->session()->get('lokasi_hasil', []);
+
+            foreach ($hasil as $h) {
+                $peta[$h['id']] = $h;
+            }
+
+            $request->session()->put(
+                'lokasi_hasil',
+                array_slice($peta, -60, null, true)
+            );
+
+            return response()->json(['data' => $hasil]);
+
         } catch (\Throwable $e) {
             return response()->json(['pesan' => 'Pencarian lokasi sedang tidak tersedia.'], 503);
         }
@@ -23,11 +38,20 @@ class OngkirController extends Controller
 
     public function hitung(Request $request, RajaOngkirService $ro): JsonResponse
     {
-        $data = $request->validate(['tujuan' => ['required', 'integer', 'min:1']]);
+        $data = $request->validate(['tujuan' => ['required', 'integer', 'min:1']]);        if (! $request->session()->has('lokasi_hasil.' . $data['tujuan'])) {
+            return response()->json(['pesan' => 'Pilih lokasi dari hasil pencarian.'], 422);
+        }
 
-        $jumlah = count($request->session()->get('keranjang', []));
+        // Memastikan ID tujuan berasal dari hasil pencarian RajaOngkir.
+        if (! $request->session()->has('lokasi_hasil.' . $data['tujuan'])) {
+            return response()->json([
+                'pesan' => 'Pilih lokasi dari hasil pencarian.'
+            ], 422);
+        }
+
+        $jumlah = count(Keranjang::idTerpilih($request));
         if ($jumlah === 0) {
-            return response()->json(['pesan' => 'Keranjang kosong.'], 422);
+            return response()->json(['pesan' => 'Tidak ada produk yang dipilih. Kembali ke keranjang dan pilih produk.'], 422);
         }
 
         $berat = $ro->beratKeranjang($jumlah);

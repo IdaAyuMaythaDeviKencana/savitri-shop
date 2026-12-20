@@ -11,9 +11,12 @@
     $tgl = fn ($d) => $d->format('d') . ' ' . $bln[(int) $d->format('n')] . ' ' . $d->format('Y');
 @endphp
 
-<div class="adm-head">
-    <h1>Pesanan</h1>
-    <p>Kelola dan pantau seluruh pesanan pelanggan, verifikasi pesanan, dan koordinasi produksi custom.</p>
+<div class="adm-head" style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap">
+    <div>
+        <h1>Pesanan</h1>
+        <p>Kelola dan pantau seluruh pesanan pelanggan, verifikasi pesanan, dan koordinasi produksi custom.</p>
+    </div>
+    <a href="{{ route('admin.pesanan.manual') }}" class="btn btn--primary"><i class="bi bi-plus-lg"></i> Pesanan Manual</a>
 </div>
 
 <section class="panel">

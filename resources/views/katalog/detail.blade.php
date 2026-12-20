@@ -93,15 +93,20 @@
             <span class="dt-size">{{ $produk->ukuran }}</span>
             <p class="dt-note">Setiap model tersedia dalam satu ukuran dan satu unit. Butuh ukuran lain? Pesan kebaya custom.</p>
 
-            <div class="dt-actions">
-                @if (auth()->check() && ! auth()->user()->isAdmin())
-                    <form method="POST" action="{{ route('keranjang.tambah', $produk) }}" style="flex:1;display:flex">@csrf
-                        <button type="submit" class="btn btn--primary" style="flex:1"><i class="bi bi-bag"></i> Tambah ke Keranjang</button>
+                        <div class="dt-actions">
+                @if ($habis)
+                    <button type="button" class="btn btn--ghost" disabled>Stok Habis</button>
+                @elseif (auth()->check() && ! auth()->user()->isAdmin())
+                    <form method="POST" action="{{ route('keranjang.tambah', $produk) }}" class="dt-pair">
+                        @csrf
+                        <button type="submit" name="aksi" value="keranjang" class="btn btn--ghost"><i class="bi bi-cart"></i> Keranjang</button>
+                        <button type="submit" name="aksi" value="checkout" class="btn btn--primary">Checkout</button>
                     </form>
                 @elseif (! auth()->check())
                     <a href="{{ route('login') }}" class="btn btn--primary">Masuk untuk membeli</a>
                 @endif
             </div>
+            <p class="dt-hint"><a href="{{ url('/custom') }}" style="text-decoration:underline">Butuh ukuran lain? Pesan kebaya custom</a></p>
         </div>
     </div>
 
