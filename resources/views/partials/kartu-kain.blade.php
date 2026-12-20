@@ -16,11 +16,13 @@
         <span class="kt-kat">Bahan custom</span>
         <h2>{{ $k->nama_kain }}</h2>
         <div class="kt-meta">Motif {{ $k->motif ?? '-' }} &middot; tersedia {{ $stok }} meter</div>
-        <div class="kt-foot">
+                <div class="kt-foot kt-foot--kain">
             <span class="kt-price">Rp {{ number_format($k->harga_per_meter, 0, ',', '.') }} <small>/ meter</small></span>
-            @unless ($habis)
-                <a href="{{ url('/custom') }}" class="kt-btn kt-btn--ghost">Pesan Custom</a>
-            @endunless
+            @if ($habis)
+                <span class="kt-btn kt-btn--off">Habis</span>
+            @else
+                <a href="{{ url('/custom') }}" class="kt-btn">Pesan Custom</a>
+            @endif
         </div>
     </div>
 </article>

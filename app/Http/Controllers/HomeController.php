@@ -16,6 +16,7 @@ class HomeController extends Controller
         // Dua kebaya lengan panjang + dua lengan pendek, urut tetap (bukan acak)
         $ambil = fn (int $idKategori) => Produk::with('kategori')
             ->where('is_aktif', true)
+            ->where('stok', '>', 0)
             ->where('id_kategori', $idKategori)
             ->orderBy('id_produk')
             ->take(2)
@@ -24,6 +25,7 @@ class HomeController extends Controller
 
         // Dua kain Premium Brokat + dua Brokat biasa
         $ambilKain = fn (string $jenis) => BahanKain::where('is_aktif', true)
+            ->where('stok_meter', '>', 0)
             ->where('jenis_kain', $jenis)
             ->orderBy('id_kain')
             ->take(2)

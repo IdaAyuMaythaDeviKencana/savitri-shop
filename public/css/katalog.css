@@ -571,3 +571,28 @@
         grid-template-columns: 1fr;
     }
 }
+
+.kt-foot--kain {
+    flex-wrap: wrap;
+    row-gap: 8px;
+}
+
+.kt-btn {
+    white-space: nowrap;
+    justify-content: center;
+    min-width: 104px;
+}
+
+.kt-btn--off {
+    background: #EDE1D6;
+    color: var(--muted) !important;
+    cursor: default;
+}
+
+.kt-meta {
+    min-height: 38px;
+}
+
+.kt-body h2 {
+    min-height: 42px;
+}

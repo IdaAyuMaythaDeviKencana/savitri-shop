@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\ProfilController;
 use App\Http\Controllers\KatalogController;
 use App\Http\Controllers\KeranjangController;
 use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\OngkirController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -68,6 +69,8 @@ Route::middleware(['auth', 'role:pelanggan'])->group(function () {
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
     Route::post('/checkout', [CheckoutController::class, 'simpan'])->middleware('throttle:10,1')->name('checkout.simpan');
     Route::get('/checkout/selesai/{pesanan}', [CheckoutController::class, 'selesai'])->name('checkout.selesai');
+    Route::get('/ongkir/lokasi', [OngkirController::class, 'lokasi'])->middleware('throttle:30,1')->name('ongkir.lokasi');
+    Route::post('/ongkir/hitung', [OngkirController::class, 'hitung'])->middleware('throttle:20,1')->name('ongkir.hitung');
 });
 
 //Halaman Katalog

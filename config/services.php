@@ -34,9 +34,16 @@ return [
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
     ],
-        'toko' => [
+    'toko' => [
         'whatsapp'  => env('SHOP_WHATSAPP'),
         'instagram' => env('SHOP_INSTAGRAM'),
+    ],
+    'rajaongkir' => [
+        'key'      => env('RAJAONGKIR_API_KEY'),
+        'base_url' => env('RAJAONGKIR_BASE_URL', 'https://rajaongkir.komerce.id/api/v1'),
+        'origin'   => env('RAJAONGKIR_ORIGIN_ID'),
+        'courier'  => env('RAJAONGKIR_COURIER', 'jnt'),
+        'berat'    => (int) env('SHOP_ITEM_WEIGHT', 500),
     ],
 
 ];
