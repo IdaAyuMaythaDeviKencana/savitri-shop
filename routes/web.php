@@ -17,6 +17,8 @@ use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\OngkirController;
 use App\Http\Controllers\PesananPelangganController;
 use App\Http\Controllers\ProfilPelangganController;
+use App\Http\Controllers\PembayaranPelangganController;
+use App\Http\Controllers\CustomController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -77,12 +79,28 @@ Route::middleware(['auth', 'role:pelanggan'])->group(function () {
     Route::get('/ongkir/lokasi', [OngkirController::class, 'lokasi'])->middleware('throttle:30,1')->name('ongkir.lokasi');
     Route::post('/ongkir/hitung', [OngkirController::class, 'hitung'])->middleware('throttle:20,1')->name('ongkir.hitung');
     Route::post('/keranjang/pilih', [KeranjangController::class, 'pilih'])->name('keranjang.pilih');
-        Route::get('/pesanan', [PesananPelangganController::class, 'index'])->name('pesanan.index');
+    Route::get('/pesanan', [PesananPelangganController::class, 'index'])->name('pesanan.index');
     Route::get('/pesanan/{kode}', [PesananPelangganController::class, 'show'])
         ->where('kode', 'ORD-[0-9]{4}-[0-9]{3,}')->name('pesanan.show');
     Route::get('/profil', [ProfilPelangganController::class, 'index'])->name('profil.index');
     Route::post('/profil', [ProfilPelangganController::class, 'update'])->name('profil.update');
     Route::post('/profil/password', [ProfilPelangganController::class, 'password'])->middleware('throttle:5,1')->name('profil.password');
+    Route::get('/pembayaran/{kode}', [PembayaranPelangganController::class, 'show'])
+        ->where('kode', 'ORD-[0-9]{4}-[0-9]{3,}')->name('pembayaran.show');
+    Route::post('/pembayaran/{kode}/token', [PembayaranPelangganController::class, 'token'])
+        ->where('kode', 'ORD-[0-9]{4}-[0-9]{3,}')->middleware('throttle:10,1')->name('pembayaran.token');
+    Route::post('/pembayaran/{kode}/cek', [PembayaranPelangganController::class, 'cek'])
+        ->where('kode', 'ORD-[0-9]{4}-[0-9]{3,}')->middleware('throttle:20,1')->name('pembayaran.cek');
+    Route::post('/custom/estimasi', [CustomController::class, 'estimasi'])->middleware('throttle:60,1')->name('custom.estimasi');
+    // Pemesanan Custom Kebaya
+    Route::get('/custom', [CustomController::class, 'create'])
+        ->name('custom.create');
+    Route::post('/custom/simpan', [CustomController::class, 'simpan'])
+        ->name('custom.simpan');
+    Route::get('/custom/konfirmasi', [CustomController::class, 'konfirmasi'])
+        ->name('custom.konfirmasi');
+    Route::post('/custom/buat', [CustomController::class, 'buat'])
+    ->name('custom.buat');
 });
 
 //Halaman Katalog
@@ -90,3 +108,7 @@ Route::get('/kebaya', [KatalogController::class, 'kebaya'])->name('katalog.kebay
 Route::get('/kebaya/{slug}', [KatalogController::class, 'show'])
     ->where('slug', '[A-Za-z0-9\-]+')->name('katalog.detail');
 Route::get('/kain-kebaya', [KatalogController::class, 'kain'])->name('katalog.kain');
+
+//Midtrans
+Route::post('/midtrans/notifikasi', [PembayaranPelangganController::class, 'notifikasi'])
+    ->middleware('throttle:120,1')->name('midtrans.notifikasi');

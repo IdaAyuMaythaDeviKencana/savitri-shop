@@ -49,9 +49,13 @@ class OngkirController extends Controller
             ], 422);
         }
 
-        $jumlah = count(Keranjang::idTerpilih($request));
+        if ($request->input('mode') === 'custom') {
+            $jumlah = $request->session()->has('custom_draft') ? 1 : 0;
+        } else {
+            $jumlah = count(Keranjang::idTerpilih($request));
+        }
         if ($jumlah === 0) {
-            return response()->json(['pesan' => 'Tidak ada produk yang dipilih. Kembali ke keranjang dan pilih produk.'], 422);
+            return response()->json(['pesan' => 'Tidak ada produk yang dipilih.'], 422);
         }
 
         $berat = $ro->beratKeranjang($jumlah);

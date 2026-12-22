@@ -45,6 +45,11 @@ return [
         'courier'  => env('RAJAONGKIR_COURIER', 'jnt'),
         'berat'    => (int) env('SHOP_ITEM_WEIGHT', 500),
     ],
-
+    'midtrans' => [
+        'server_key'    => env('MIDTRANS_SERVER_KEY'),
+        'client_key'    => env('MIDTRANS_CLIENT_KEY'),
+        'signature_key' => env('MIDTRANS_SIGNATURE_KEY'),
+        'production'    => (bool) env('MIDTRANS_IS_PRODUCTION', false),
+    ],
 ];
 

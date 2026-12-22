@@ -128,23 +128,36 @@ class PesananController extends Controller
 
     public function setujui(Request $request, Pesanan $pesanan): RedirectResponse
     {
+        $request->validate(['harga_final' => ['nullable', 'integer', 'min:50000', 'max:5000000']]);
         $adminId = $request->user()->id_user;
+        $hargaFinal = $request->filled('harga_final') ? (int) $request->input('harga_final') : null;
 
-        $hasil = DB::transaction(function () use ($pesanan, $adminId) {
-            $p = Pesanan::with('detailPesanan.detailCustom')
-                ->whereKey($pesanan->getKey())
-                ->lockForUpdate()
-                ->first();
+        $hasil = DB::transaction(function () use ($pesanan, $adminId, $hargaFinal) {
+            $p = Pesanan::with(['detailPesanan.detailCustom', 'pengiriman'])
+                ->whereKey($pesanan->getKey())->lockForUpdate()->first();
 
             if ($p->status_verifikasi !== 'menunggu' || $p->status_pesanan !== 'menunggu_verifikasi') {
                 return 'sudah';
             }
 
-            $customTanpaSpesifikasi = $p->detailPesanan->contains(
-                fn ($d) => $d->jenis_item === 'custom_kebaya' && $d->detailCustom === null
-            );
-            if ($customTanpaSpesifikasi) {
+            $itemCustom = $p->detailPesanan->where('jenis_item', 'custom_kebaya');
+            if ($itemCustom->contains(fn ($d) => $d->detailCustom === null)) {
                 return 'spesifikasi';
+            }
+
+            if ($itemCustom->count() === 1) {
+                if ($hargaFinal === null) {
+                    return 'harga';
+                }
+                // Penyesuaian harga custom. estimasi_harga (hitungan sistem) dibiarkan sebagai arsip.
+                $item = $itemCustom->first();
+                $item->harga_satuan = $hargaFinal;
+                $item->subtotal = $hargaFinal * $item->jumlah;
+                $item->save();
+
+                $subtotal = (int) $p->detailPesanan->sum('subtotal');
+                $p->subtotal = $subtotal;
+                $p->total_bayar = $subtotal + (int) optional($p->pengiriman)->biaya_ongkir;
             }
 
             $p->status_verifikasi = 'terverifikasi';
@@ -161,6 +174,9 @@ class PesananController extends Controller
         }
         if ($hasil === 'spesifikasi') {
             return back()->with('status', 'Pesanan custom belum memiliki spesifikasi, tidak dapat disetujui.');
+        }
+        if ($hasil === 'harga') {
+            return back()->withErrors(['harga_final' => 'Isi harga final kebaya custom.']);
         }
 
         return redirect()->route('admin.pesanan.show', $pesanan)->with('status', 'Pesanan ' . $pesanan->kode_pesanan . ' disetujui.');

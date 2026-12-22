@@ -21,7 +21,7 @@
             @if ($habis)
                 <span class="kt-btn kt-btn--off">Habis</span>
             @else
-                <a href="{{ url('/custom') }}" class="kt-btn">Pesan Custom</a>
+                <a href="{{ route('custom.create', ['kain' => $k->id_kain]) }}" class="kt-btn">Pesan Custom</a>
             @endif
         </div>
     </div>

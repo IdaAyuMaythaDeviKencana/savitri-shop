@@ -271,7 +271,7 @@
             <div class="eyebrow">Layanan custom</div>
             <h2>Wujudkan Kebaya Sesuai Keinginan Anda</h2>
             <p>Tentukan model, bentuk kerah, bahan kain, dan ukuran. Anda juga dapat melampirkan gambar referensi.</p>
-            <a href="{{ url('/custom') }}" class="btn btn--primary"><i class="bi bi-scissors"></i> Pesan Custom</a>
+            <a href="{{ url('/custom#form-custom') }}" class="btn btn--primary"><i class="bi bi-scissors"></i> Pesan Custom</a>
             <small>Pesanan custom menggunakan sistem pre-order.</small>
         </div>
     </div>

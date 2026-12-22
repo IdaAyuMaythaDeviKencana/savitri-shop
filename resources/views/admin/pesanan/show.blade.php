@@ -167,6 +167,16 @@
             <div class="verify">
                 <form method="POST" action="{{ route('admin.pesanan.setujui', $pesanan) }}" data-once>
                     @csrf
+                    @if ($custom)
+                        @php $itemC = $pesanan->detailPesanan->firstWhere('jenis_item', 'custom_kebaya'); @endphp
+                        <div class="field" style="margin-bottom:10px">
+                            <label for="harga_final">Harga final kebaya custom (Rp)</label>
+                            <input type="number" id="harga_final" name="harga_final" min="50000" max="5000000" step="1000" required
+                                   value="{{ old('harga_final', (int) ($itemC->harga_satuan ?? 0)) }}" class="input @error('harga_final') is-invalid @enderror">
+                            <div class="hint">Estimasi sistem: {{ $rp($itemC->detailCustom->estimasi_harga ?? 0) }}. Pelanggan harus menyetujui harga ini sebelum membayar.</div>
+                            @error('harga_final') <div class="err">{{ $message }}</div> @enderror
+                        </div>
+                    @endif
                     <button type="submit" class="btn btn--primary btn--block"><i class="bi bi-check-lg"></i> Setujui Pesanan</button>
                 </form>
                 <form method="POST" action="{{ route('admin.pesanan.tolak', $pesanan) }}" data-once>

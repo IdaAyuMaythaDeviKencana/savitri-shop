@@ -25,11 +25,22 @@
     <div class="ps-title"><h1>Detail Pesanan</h1><span class="ps-code">{{ $p->kode_pesanan }} &middot; {{ $tgl($p->tanggal_pesan) }}</span></div>
 
     @if ($p->status_pesanan === 'menunggu_verifikasi')
-        <div class="ps-alert ps-alert--warn">Pesanan Anda sedang diverifikasi admin. Pembayaran dapat dilakukan setelah pesanan diverifikasi.</div>
+        <div class="ps-alert ps-alert--warn">
+            Pesanan Anda sedang diverifikasi admin.
+            @if ($p->detailPesanan->contains('jenis_item', 'custom_kebaya'))
+                Harga kebaya custom yang tampil masih estimasi. Harga final ditetapkan admin dan harus Anda setujui sebelum pembayaran.
+            @else
+                Pembayaran dapat dilakukan setelah pesanan diverifikasi.
+            @endif
+        </div>
     @elseif ($p->status_pesanan === 'ditolak')
-        <div class="ps-alert ps-alert--bad">Pesanan ditolak. Alasan: {{ $p->catatan_verifikasi ?: '-' }}</div>
+        <div class="ps-alert ps-alert--bad">
+            Pesanan ditolak. Alasan: {{ $p->catatan_verifikasi ?: '-' }}
+        </div>
     @elseif ($p->status_pesanan === 'dibatalkan')
-        <div class="ps-alert ps-alert--bad">Pesanan ini dibatalkan.</div>
+        <div class="ps-alert ps-alert--bad">
+            Pesanan ini dibatalkan.
+        </div>
     @endif
 
     <article class="ps-card">
@@ -92,10 +103,16 @@
             @endif
 
             @if ($p->status_pesanan === 'menunggu_pembayaran')
-                <div class="ps-alert ps-alert--ok" style="margin-top:14px">Pesanan sudah diverifikasi. Silakan lakukan pembayaran sebesar <strong>{{ $rp($p->total_bayar) }}</strong>.</div>
-                {{-- TAHAP MIDTRANS: ganti tombol nonaktif ini dengan form POST ke route pembayaran (Snap Sandbox) --}}
-                <button type="button" class="btn btn--primary" style="width:100%" disabled>Bayar Sekarang (Midtrans Sandbox)</button>
-                <p class="ps-more" style="margin:8px 0 0">Pembayaran online belum diaktifkan. Sementara, hubungi admin untuk konfirmasi pembayaran.</p>
+                <div class="ps-alert ps-alert--ok" style="margin-top:14px">
+                    Pesanan sudah diverifikasi. Silakan lakukan pembayaran sebesar
+                    <strong>{{ $rp($p->total_bayar) }}</strong>.
+                </div>
+
+                <a href="{{ route('pembayaran.show', $p->kode_pesanan) }}"
+                class="btn btn--primary"
+                style="width:100%">
+                    <i class="bi bi-lock"></i> Bayar Sekarang
+                </a>
             @endif
         </section>
     </article>
